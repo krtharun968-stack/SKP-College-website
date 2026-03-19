@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Website</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .navbar-custom {
+            background: linear-gradient(135deg, #003d82 0%, #005bb3 100%);
+        }
+        .navbar-custom .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: white !important;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 0.5px;
+        }
+        .navbar-custom .nav-link {
+            font-family: 'Poppins', sans-serif;
+            color: white !important;
+            font-weight: 600;
+            transition: 0.3s ease;
+            position: relative;
+            padding-bottom: 8px !important;
+        }
+        .navbar-custom .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: #ffc107;
+            transition: width 0.4s ease;
+        }
+        .navbar-custom .nav-link.active::after {
+            width: 100%;
+        }
+        .navbar-custom .nav-link:hover {
+            color: white !important;
+        }
+        .navbar-custom .nav-link.active {
+            color: #ffc107 !important;
+        }
+        .logo {
+            width: 45px;
+            height: 45px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #003d82;
+            font-size: 20px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        /* Carousel Styles */
+        .carousel {
+            margin-top: 20px;
+            max-width: 100%;
+        }
+        .carousel-inner {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .carousel-item {
+            background-color: #000;
+        }
+        .carousel-item img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            object-position: center;
+        }
+        .carousel-caption {
+            bottom: 25px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .carousel-caption h5 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffc107;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            margin: 0;
+        }
+        .carousel-caption p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+        /* Carousel Indicators */
+        .carousel-indicators button {
+            background-color: #ffc107 !important;
+            border: 2px solid white;
+            width: 12px !important;
+            height: 12px !important;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+        .carousel-indicators button.active {
+            background-color: #003d82 !important;
+            transform: scale(1.3);
+        }
+        .carousel-indicators button:hover {
+            background-color: #005bb3 !important;
+        }
+        /* Carousel Controls */
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            background-color: #ffc107;
+            border-radius: 50%;
+            padding: 15px;
+            filter: invert(1);
+        }
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 50px;
+            height: 50px;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0.7;
+            transition: 0.3s;
+        }
+        .carousel-control-prev:hover,
+        .carousel-control-next:hover {
+            opacity: 1;
+            background-color: rgba(3, 61, 130, 0.5);
+            border-radius: 5px;
+        }
+
+        /* About Section */
+        #about {
+            background: #f7f9ff;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: #003d82;
+        }
+        #about p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 1rem;
+            max-width: 650px;
+        }
+        .about-list {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0 0 0;
+            max-width: 650px;
+        }
+        .about-list li {
+            margin-bottom: 0.6rem;
+            padding-left: 1.5rem;
+            position: relative;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+        }
+        .about-list li::before {
+            content: "✔";
+            position: absolute;
+            left: 0;
+            color: #ffc107;
+        }
+        .about-image {
+            max-width: 70%;
+            height: auto;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        /* Leadership Section */
+#leadership {
+    background: #ffc107;
+    padding: 50px 0;
+}
+
+#leadership .card {
+    height: 100%;
+    padding: 15px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #8b0000, #b22222);
+    color: white;
+    text-align: center;
+    border: none;
+}
+
+/* 🔥 IMAGE FIX (CENTER + FULL SHOW) */
+#leadership .card-img-top {
+    width: 100%;
+    height: 160px;
+    object-fit: contain;
+    object-position: center;
+    background-color: #ffffff;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+#leadership .card-title {
+    margin-top: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #ffc107;
+}
+
+#leadership .card-body p {
+    font-size: 0.9rem;
+    margin: 0;
+    color: #ffffff;
+}
+    /* Departments Section */
+#departments {
+    background: #f8f9fa;
+}
+
+/* Card Design */
+.dept-card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: 0.4s ease;
+    text-align: center;
+    height: 100%;
+}
+
+/* 🔥 Hover Effect */
+.dept-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Image */
+.dept-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+/* Department Name */
+.dept-card h5 {
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #003d82;
+}
+
+/* Text */
+.dept-card p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+/* Button */
+.dept-card .btn {
+    margin-top: 10px;
+    border-radius: 20px;
+}
+/* Gallery Section */
+#gallery {
+    background: #f9f9f9;
+}
+
+.gallery-card {
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
+
+.gallery-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-custom">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#"><div class="logo"><img src="CollegeWebsite/collegelogo.png.jpg" alt="College Logo"></div>SKP ARTS AND SCIENCE COLLEGE</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="#">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#about">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Departments</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Gallery</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Logout</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div id="carouselExampleIndicators" class="carousel slide">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+  </div>
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="Pongal.jpg.jpeg" class="d-block w-100" alt="College Campus">
+      <div class="carousel-caption d-none d-md-block">
+        <h5>PONGAL CELEBRATION</h5>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="Womens.jpg.jpeg" class="d-block w-100" alt="College Library">
+      <div class="carousel-caption d-none d-md-block">
+        <h5>Womens Day Celebration</h5>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="IV.jpg.jpeg" class="d-block w-100" alt="Sports Facilities">
+      <div class="carousel-caption d-none d-md-block">
+        <h5>INDUSTRIAL VISIT</h5>
+      </div>
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+<!-- About Section -->
+<section id="about" class="py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <h2 class="section-title">About SKP Arts and Science College</h2>
+        <p>SKP Arts and Science College is a trusted institution dedicated to nurturing young minds through quality education, industry-aligned curriculum, and holistic development. Our campus offers modern facilities, expert faculty, and a supportive environment where students can grow academically, socially, and personally.</p>
+        <p>We offer a range of undergraduate and postgraduate programs across arts, science, and commerce streams. Our mission is to empower every student with the knowledge, skills, and confidence required to succeed in an ever-changing world.</p>
+        <ul class="about-list">
+          <li>Experienced faculty with real-world expertise</li>
+          <li>State-of-the-art labs and library</li>
+          <li>Active clubs, sports, and cultural activities</li>
+          <li>Strong placement support and industry partnerships</li>
+        </ul>
+      </div>
+      <div class="col-lg-6 text-center">
+        <img src="college.jpg.jpeg" alt="About SKP" class="img-fluid rounded about-image">
+      </div>
+    </div>
+  </div>
+  <!-- Leadership Section -->
+<section id="leadership" class="py-5 bg-light">
+  <div class="container text-center">
+    <h2 class="section-title mb-4">Our Leadership</h2>
+    
+    <div class="row g-4">
+
+      <!-- Chairman -->
+      <div class="col-md-3">
+        <div class="card shadow-sm border-0">
+          <img src="chairman.jpg.jpeg" class="card-img-top" alt="Chairman">
+          <div class="card-body">
+            <h5 class="card-title">Mr.K.Karunanithi </h5>
+            
+            <p>Chairman </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CEO -->
+      <div class="col-md-3">
+        <div class="card shadow-sm border-0">
+          <img src="CEO.jpg.jpeg" class="card-img-top" alt="CEO">
+          <div class="card-body">
+            <h5 class="card-title">Dr.R.Sakthi Krishnan</h5>
+            <p>CEO</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Principal -->
+      <div class="col-md-3">
+        <div class="card shadow-sm border-0">
+          <img src="principal.jpg.jpeg" class="card-img-top" alt="Principal">
+          <div class="card-body">
+            <h5 class="card-title">Dr.M.Murugan</h5>
+            <p>Principal</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- HOD -->
+      <div class="col-md-3">
+        <div class="card shadow-sm border-0">
+          <img src="HOD.jpg.jpeg" class="card-img-top" alt="HOD">
+          <div class="card-body">
+            <h5 class="card-title">K.Paulraj Ananth</h5>
+            <p class="card-text">HOD of CS</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  </div>
+      </div>
+
+      <!-- Departments Section -->
+<section id="departments" class="py-5">
+  <div class="container text-center">
+    <h2 class="section-title mb-4">Our Departments</h2>
+
+    <div class="row g-4">
+
+      <!-- AI -->
+      <div class="col-md-4">
+        <div class="dept-card">
+          <img src="ai.jpg.jpeg" class="dept-img">
+          <h5>B.Sc Artificial Intelligence</h5>
+          <button class="btn btn-primary mt-2" data-bs-toggle="collapse" data-bs-target="#ai-details">View Details</button>
+          <div id="ai-details" class="collapse mt-3">
+            <p><b>Duration:</b> 3 Years</p>
+            <p><b>Fees:</b> ₹35,000</p>
+            <ul>
+              <li>AI</li><li>ML</li><li>Python</li><li>Data Science</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- CS -->
+      <div class="col-md-4">
+        <div class="dept-card">
+          <img src="CS.jpg.jpeg" class="dept-img">
+          <h5>B.Sc Computer Science</h5>
+          <button class="btn btn-primary mt-2" data-bs-toggle="collapse" data-bs-target="#cs-details">View Details</button>
+          <div id="cs-details" class="collapse mt-3">
+            <p><b>Duration:</b> 3 Years</p>
+            <p><b>Fees:</b> ₹33,000</p>
+            <ul>
+              <li>C++</li><li>DS</li><li>DBMS</li><li>Java programming</li><li>Web</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- B.Com -->
+      <div class="col-md-4">
+        <div class="dept-card">
+          <img src="B.COM.jpg.jpeg" class="dept-img">
+          <h5>B.Com</h5>
+          <button class="btn btn-primary mt-2" data-bs-toggle="collapse" data-bs-target="#com-details">View Details</button>
+          <div id="com-details" class="collapse mt-3">
+            <p><b>Duration:</b> 3 Years</p>
+            <p><b>Fees:</b> ₹30,000</p>
+            <ul>
+              <li>Accounting</li><li>Finance</li><li>Marketing</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- BBA -->
+      <div class="col-md-4">
+        <div class="dept-card">
+          <img src="bba.jpg.jpeg" class="dept-img">
+          <h5>BBA</h5>
+          <button class="btn btn-primary mt-2" data-bs-toggle="collapse" data-bs-target="#bba">View Details</button>
+          <div id="bba" class="collapse mt-3">
+            <p><b>Duration:</b> 3 Years</p>
+            <p><b>Fees:</b> ₹28,000</p>
+            <ul>
+              <li>Management</li><li>HR</li><li>Marketing</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- BCA -->
+      <div class="col-md-4">
+        <div class="dept-card">
+          <img src="bca.jpg.jpeg" class="dept-img">
+          <h5>BCA</h5>
+          <button class="btn btn-primary mt-2" data-bs-toggle="collapse" data-bs-target="#bca">View Details</button>
+          <div id="bca" class="collapse mt-3">
+            <p><b>Duration:</b> 3 Years</p>
+            <p><b>Fees:</b> ₹35,000</p>
+            <ul>
+              <li>Programming</li><li>Web designing</li><li>DBMS</li><li>Java</li><li>DSA</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- B.Com CA -->
+      <div class="col-md-4">
+        <div class="dept-card">
+          <img src="b.comca.jpg.jpeg" class="dept-img">
+          <h5>B.Com (CA)</h5>
+          <button class="btn btn-primary mt-2" data-bs-toggle="collapse" data-bs-target="#bcomca">View Details</button>
+          <div id="bcomca" class="collapse mt-3">
+            <p><b>Duration:</b> 3 Years</p>
+            <p><b>Fees:</b> ₹30,000</p>
+            <ul>
+              <li>Accounting</li><li>Computer Apps</li><li>finance</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- BA English -->
+      <div class="col-md-4">
+        <div class="dept-card">
+          <img src="english.jpg.jpeg" class="dept-img">
+          <h5>B.A English</h5>
+          <button class="btn btn-primary mt-2" data-bs-toggle="collapse" data-bs-target="#eng">View Details</button>
+          <div id="eng" class="collapse mt-3">
+            <p><b>Duration:</b> 3 Years</p>
+            <p><b>Fees:</b> ₹25,000</p>
+            <ul>
+              <li>Literature</li><li>Grammar</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chemistry -->
+      <div class="col-md-4">
+        <div class="dept-card">
+          <img src="chem.jpg.jpeg" class="dept-img">
+          <h5>B.Sc Chemistry</h5>
+          <button class="btn btn-primary mt-2" data-bs-toggle="collapse" data-bs-target="#chem">View Details</button>
+          <div id="chem" class="collapse mt-3">
+            <p><b>Duration:</b> 3 Years</p>
+            <p><b>Fees:</b> ₹25,000</p>
+            <ul>
+              <li>Organic</li><li>Inorganic</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Maths -->
+      <div class="col-md-4">
+        <div class="dept-card">
+          <img src="maths.jpg.jpeg" class="dept-img">
+          <h5>B.Sc Mathematics</h5>
+          <button class="btn btn-primary mt-2" data-bs-toggle="collapse" data-bs-target="#maths">View Details</button>
+          <div id="maths" class="collapse mt-3">
+            <p><b>Duration:</b> 3 Years</p>
+            <p><b>Fees:</b> ₹25,000</p>
+            <ul>
+              <li>Algebra</li><li>Statistics</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data Science -->
+      <div class="col-md-4">
+        <div class="dept-card">
+          <img src="data.jpg.jpeg" class="dept-img">
+          <h5>B.Sc Data Science</h5>
+          <button class="btn btn-primary mt-2" data-bs-toggle="collapse" data-bs-target="#ds">View Details</button>
+          <div id="ds" class="collapse mt-3">
+            <p><b>Duration:</b> 3 Years</p>
+            <p><b>Fees:</b> ₹35,000</p>
+            <ul>
+              <li>Python</li><li>Analytics</li><li>java</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- VISCOM -->
+<div class="col-md-4">
+  <div class="dept-card">
+    <img src="viscom.jpg.jpeg" class="dept-img">
+    <h5>B.Sc Visual Communication</h5>
+
+    <button class="btn btn-primary mt-2" data-bs-toggle="collapse" data-bs-target="#viscom">
+      View Details
+    </button>
+
+    <div id="viscom" class="collapse mt-3">
+      <p><b>Duration:</b> 3 Years</p>
+      <p><b>Fees:</b> ₹33,000</p>
+      <ul>
+        <li>Photography</li>
+        <li>Videography</li>
+        <li>Graphic Design</li>
+        <li>Animation</li>
+        <li>Film Studies</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Psychology Department Only -->
+<div class="col-md-4">
+  <div class="dept-card">
+    <img src="pysco.jpg.jpeg" class="dept-img" alt="Psychology">
+    <h5>B.Sc Psychology</h5>
+    <button class="btn btn-primary mt-2" data-bs-toggle="collapse" data-bs-target="#psy">View Details</button>
+    <div id="psy" class="collapse mt-3">
+      <p><b>Duration:</b> 3 Years</p>
+      <p><b>Fees:</b> ₹30,000</p>
+      <ul>
+        <li>General Psychology</li>
+        <li>Cognitive Psychology</li>
+        <li>Social Psychology</li>
+        <li>Counseling</li>
+        <li>Clinical Psychology</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Staff Section -->
+<section id="staff" class="py-5 bg-light">
+  <div class="container">
+    <h2 class="section-title text-center mb-4">Our Staff</h2>
+
+    <div class="row">
+
+      <!-- Computer Department Staffs -->
+      <div class="col-md-6">
+        <h4 class="mb-3 text-center">Computer Department Staffs</h4>
+        <div class="table-responsive">
+          <table class="table table-bordered table-striped text-center">
+            <thead class="table-dark">
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Designation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Dr. K.J. Paulraj Ananth</td><td>HOD / Professor</td></tr>
+              <tr><td>2</td><td>Ms. Keerthiga</td><td>Professor</td></tr>
+              <tr><td>3</td><td>Ms. Arockia Jerina</td><td>Professor</td></tr>
+              <tr><td>4</td><td>Ms. Saranya</td><td>Professor</td></tr>
+              <tr><td>5</td><td>Ms. Palaniyammal</td><td>Professor</td></tr>
+              <tr><td>6</td><td>Ms. Malathi</td><td>Professor</td></tr>
+              <tr><td>7</td><td>Ms. Bhuvaneshwari</td><td>Professor</td></tr>
+              <tr><td>8</td><td>Ms. Saraswathi</td><td>Professor</td></tr>
+              <tr><td>9</td><td>Ms. Ramadevi</td><td>Professor</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- English Department Staffs -->
+      <div class="col-md-6">
+        <h4 class="mb-3 text-center">English Department Staffs</h4>
+        <div class="table-responsive">
+          <table class="table table-bordered table-striped text-center">
+            <thead class="table-dark">
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Designation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Ms. Ramakavya</td><td>Professor</td></tr>
+              <tr><td>2</td><td>Ms. Suvitha</td><td>Professor</td></tr>
+              <tr><td>3</td><td>Ms. Deepa</td><td>Professor</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Mathematics Department Staffs -->
+      <div class="col-md-6 mt-4">
+        <h4 class="mb-3 text-center">Mathematics Department Staffs</h4>
+        <div class="table-responsive">
+          <table class="table table-bordered table-striped text-center">
+            <thead class="table-dark">
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Designation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Mr. Ganeshan</td><td>Professor</td></tr>
+              <tr><td>2</td><td>Ms. Gayathri</td><td>Professor</td></tr>
+              <tr><td>3</td><td>Ms. Revathi</td><td>Professor</td></tr>
+              <tr><td>4</td><td>Mr. Franklin Ananshiya</td><td>Professor</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Commerce Department Staffs -->
+      <div class="col-md-6 mt-4">
+        <h4 class="mb-3 text-center">Commerce Department Staffs</h4>
+        <div class="table-responsive">
+          <table class="table table-bordered table-striped text-center">
+            <thead class="table-dark">
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Designation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Ms. Hindhumathi</td><td>Professor</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Attendance Staff -->
+      <div class="col-md-6 mt-4">
+        <h4 class="mb-3 text-center">Attendance Staff</h4>
+        <div class="table-responsive">
+          <table class="table table-bordered table-striped text-center">
+            <thead class="table-dark">
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Designation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Ms. Afrin</td><td>Professor</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tamil Department Staffs -->
+      <div class="col-md-6 mt-4">
+        <h4 class="mb-3 text-center">Tamil Department Staffs</h4>
+        <div class="table-responsive">
+          <table class="table table-bordered table-striped text-center">
+            <thead class="table-dark">
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Designation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Mr. Govindhan</td><td>Professor</td></tr>
+              <tr><td>2</td><td>Mr. Karthigeyan</td><td>Professor</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+     <!-- Gallery Section -->
+<section id="Gallery" class="py-5 bg-light">
+  <div class="container">
+    <h2 class="section-title text-center mb-4">Our College Gallery</h2>
+    <div class="row g-3">
+
+      <!-- Gallery Image 1 -->
+      <div class="col-md-4">
+        <div class="gallery-card">
+          <img src="Pongal.jpg.jpeg" class="img-fluid gallery-img" alt="Gallery Image 1">
+        </div>
+      </div>
+
+      <!-- Gallery Image 2 -->
+      <div class="col-md-4">
+        <div class="gallery-card">
+          <img src="IV.jpg.jpeg" class="img-fluid gallery-img" alt="Gallery Image 2">
+        </div>
+      </div>
+
+      <!-- Gallery Image 3 -->
+      <div class="col-md-4">
+        <div class="gallery-card">
+          <img src="Womens.jpg.jpeg" class="img-fluid gallery-img" alt="Gallery Image 3">
+        </div>
+      </div>
+
+      <!-- Gallery Image 4 -->
+      <div class="col-md-4">
+        <div class="gallery-card">
+          <img src="group.jpg.jpeg" class="img-fluid gallery-img" alt="Gallery Image 4">
+        </div>
+      </div>
+
+      <!-- Gallery Image 5 -->
+      <div class="col-md-4">
+        <div class="gallery-card">
+          <img src="scout.jpg.jpeg" class="img-fluid gallery-img" alt="Gallery Image 5">
+        </div>
+      </div>
+
+      <!-- Gallery Image 6 -->
+      <div class="col-md-4">
+        <div class="gallery-card">
+          <img src="discuss.jpg.jpeg" class="img-fluid gallery-img" alt="Gallery Image 6">
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+      <!-- University Results Section -->
+<section id="results" class="py-5">
+  <div class="container text-center">
+    <h2 class="section-title mb-4">Student Login Portal</h2>
+    <p>Click the link below to check your results directly on the university portal:</p>
+    <a href="https://coe.tvu.edu.in/" target="_blank" class="btn btn-success">
+      Check Results
+    </a>
+    
+  </div>
+       <!-- Contact Section -->
+<section id="contact" class="py-5" style="background:#f8f9fa;">
+  <div class="container d-flex justify-content-center">
+    <div class="contact-card p-4" style="background:#ffffff; max-width:600px; width:100%; border-radius:10px; box-shadow:0 4px 15px rgba(0,0,0,0.1); text-align:center;">
+      <h2 class="mb-4" style="color:#00258b;">Contact Us</h2>
+      <!-- Contact Info on Top -->
+      <div class="mb-4">
+        <h5 style="text-align:left; color:#003d82;">SKPASC Address</h5>
+        <p style="text-align:left;">SKP Arts and Science College,NH 66,Somasipadi Post, Chinnakageyanur,Tiruvannamalai - 606 611, Tamil Nadu, India</p>
+        
+        <h5 style="text-align:left; color:#003d82;">Email</h5>
+        <p style="text-align:left;">www.skpartscollege.in</p>
+        
+        <h5 style="text-align:left; color:#003d82;">Phone</h5>
+        <p style="text-align:left;">+91 04175 252633 </p>
+        
+        <h5 style="text-align:left; color:#003d82;">College Hours</h5>
+        <p style="text-align:left;">Mon - Fri: 9:00 AM - 4:30 PM</p>
+      </div>
+      
+      <!-- Contact Form -->
+      <form action="https://formspree.io/f/abcdxyz" method="POST">
+        <input type="text" name="name" placeholder="Your Name" required style="width:100%; padding:10px; margin-bottom:15px; border-radius:5px; border:1px solid #ccc;">
+        <input type="email" name="email" placeholder="Your Email" required style="width:100%; padding:10px; margin-bottom:15px; border-radius:5px; border:1px solid #ccc;">
+        <textarea name="message" placeholder="Your Message" required style="width:100%; padding:10px; margin-bottom:15px; border-radius:5px; border:1px solid #ccc; resize:none; height:120px;"></textarea>
+        <button type="submit" style="width:100%; padding:12px; background:#8b0000; color:white; border:none; border-radius:5px; cursor:pointer;">Send Message</button>
+      </form>
+    </div>
+  </div>
+      <!-- College Location Section -->
+<section id="location" class="py-5" style="background:#faf8f8;">
+  <div class="container text-center">
+    <h2 class="mb-4" style="color:#5f008b;">Our College Location</h2>
+    <p>SKP ARTS and Science College, Tiruvannamalai - 606 611</p>
+    
+    <!-- Google Maps Embed -->
+    <div style="width:100%; max-width:800px; margin:0 auto; border-radius:10px; overflow:hidden; box-shadow:0 4px 15px rgba(0,0,0,0.1);">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3913.220055295646!2d79.05813457467226!3d12.25545719141814!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bad8b4a07df045b%3A0xf3624a6e9e3f7c1d!2sSKP%20Arts%20and%20Science%20College%2C%20Tiruvannamalai!5e0!3m2!1sen!2sin!4v1678901234567!5m2!1sen!2sin"
+        width="100%"
+        height="450"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+</body>
+</html>
